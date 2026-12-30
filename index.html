@@ -195,12 +195,25 @@
       </p>
     </section>
     <nav class="tabs rise d5" role="tablist" aria-label="Sections">
-      <button role="tab" id="t-lineup" aria-controls="p-lineup" aria-selected="true">Line up</button>
-      <button role="tab" id="t-howto" aria-controls="p-howto" aria-selected="false" tabindex="-1">How to buy</button>
+      <button role="tab" id="t-howto" aria-controls="p-howto" aria-selected="true">How to buy</button>
+      <button role="tab" id="t-lineup" aria-controls="p-lineup" aria-selected="false" tabindex="-1">Line up</button>
       <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="false" tabindex="-1">Tickets</button>
     </nav>
 
-    <section class="block" id="p-lineup" role="tabpanel" aria-labelledby="t-lineup">
+    <section class="block" id="p-howto" role="tabpanel" aria-labelledby="t-howto">
+      <h2 id="h-howto">How to get <span class="nw">Post-show</span> tickets</h2>
+      <div class="howto-body">
+          <ol>
+            <li>Tap <b>Check availability</b></li>
+            <li>Pick <b>Jan 30</b></li>
+            <li>Pick <b>10:00 PM</b></li>
+            <li>Tap <b>Continue</b> (tap <b>+</b> first if you want more than 1 ticket)</li>
+          </ol>
+        <video src="assets/how-to-get-tickets.mp4" muted loop playsinline preload="metadata" aria-label="Screen recording of the four steps on Eventbrite"></video>
+      </div>
+    </section>
+
+    <section class="block" id="p-lineup" role="tabpanel" aria-labelledby="t-lineup" hidden>
       <p class="hint">Tap a name for the bio</p>
     <ul class="lineup" aria-label="Lineup">
       <li><details name="lineup">
@@ -220,19 +233,6 @@
         <div class="bio"><p>Andrew Nielsen is an interdisciplinary artist, DJ, educator, designer, and community organizer who connects people through art, music, and movement. With a lifelong visual arts practice and more than 28 years behind the decks, he combines music, movement, and reactive projection to turn dance floors into participatory works of art.</p><a class="ig" href="https://www.instagram.com/20block.radius/" target="_blank" rel="noopener" aria-label="20BLOCK on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@20block.radius</span></a></div>
       </details></li>
     </ul>
-    </section>
-
-    <section class="block" id="p-howto" role="tabpanel" aria-labelledby="t-howto" hidden>
-      <h2 id="h-howto">How to get <span class="nw">Post-show</span> tickets</h2>
-      <div class="howto-body">
-          <ol>
-            <li>Tap <b>Check availability</b></li>
-            <li>Pick <b>Jan 30</b></li>
-            <li>Pick <b>10:00 PM</b></li>
-            <li>Tap <b>Continue</b> (tap <b>+</b> first if you want more than 1 ticket)</li>
-          </ol>
-        <video src="assets/how-to-get-tickets.mp4" muted loop playsinline preload="metadata" aria-label="Screen recording of the four steps on Eventbrite"></video>
-      </div>
     </section>
 
     <section class="block" id="p-tickets" role="tabpanel" aria-labelledby="t-tickets" hidden>
@@ -263,7 +263,7 @@
       if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; show(n, true); history.replaceState(null, '', '#' + n.id.slice(2)); }
     });
   });
-  const fromHash = () => { const id = names[location.hash.slice(1)]; show(document.getElementById(id || 't-lineup')); };
+  const fromHash = () => { const id = names[location.hash.slice(1)]; show(document.getElementById(id || 't-howto')); };
   addEventListener('hashchange', fromHash);
   fromHash();
 }
