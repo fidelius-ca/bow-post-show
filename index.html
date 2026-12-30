@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Belly of the Whale's Tiny Fest Post-show</title>
+  <meta name="claude:search" content="A one-page event site for Belly of the Whale's Tiny Fest Post-show at Dance Mission Theater in San Francisco on January 30 at 10 PM. White and light blue lettering over a slowly drifting starfield, with the Tiny Fest, Embodiment Project and Dance Mission Theater logos at the top. An event landing page or party flyer.">
+  <meta name="description" content="Belly of the Whale's Tiny Fest Post-show — January 30, 10:00 PM at Dance Mission Theater, 3316 24th St, San Francisco, CA.">
+  <meta property="og:title" content="Belly of the Whale's Tiny Fest Post-show">
+  <meta property="og:description" content="January 30 · 10:00 PM · Dance Mission Theater, San Francisco">
+  <meta name="theme-color" content="#0b0f12">
+  <link rel="preload" href="assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/bebas-neue.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Archivo Black"; src: url("assets/fonts/archivo-black.woff2") format("woff2"); font-display: swap; }
+    :root {
+      --blue: #91d9fd;
+      --white: #ffffff;
+      --night: #0b0f12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--night); }
+    html, body { min-height: 100%; color: var(--white); }
+    body {
+      font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    /* star background, slow drift like the reel */
+    .sky {
+      position: fixed; inset: -4%;
+      background: var(--night) url("assets/stars.jpg") center / cover no-repeat;
+      animation: drift 40s ease-in-out infinite alternate;
+      filter: brightness(.58) contrast(.92);   /* dimmer, softer stars so the text reads */
+      z-index: 0;
+    }
+    .sky::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%);
+    }
+    @keyframes drift {
+      from { transform: scale(1) translateY(0); }
+      to   { transform: scale(1.06) translateY(-1.5%); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sky { animation: none; } }
+
+    main {
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: clamp(16px, 4vh, 56px) 12px;
+    }
+    .panel {
+      width: min(100%, 880px);
+      display: flex; flex-direction: column; align-items: center;
+      gap: clamp(22px, 4vh, 40px);
+      padding: clamp(20px, 4vh, 48px) clamp(8px, 3vw, 40px);
+    }
+    .hl { }
+    .logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(22px, 5vw, 64px);
+      flex-wrap: wrap;
+    }
+    .logos img {
+      height: clamp(70px, 13vw, 130px); width: auto; display: block;
+      filter: drop-shadow(0 2px 14px rgba(0,0,0,.6));
+    }
+    .logos img.ep { height: clamp(84px, 15.5vw, 156px); }
+
+    .event { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 18px); }
+    h1 {
+      font-family: "Archivo Black", "Arial Black", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: .01em;
+      font-size: clamp(20px, 3.4vw, 32px);
+      color: var(--blue);
+      text-shadow: 0 0 22px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.6);
+    }
+    h1 .post { display: block; color: var(--white); font-family: "Bebas Neue", sans-serif; font-size: clamp(32px, 6.7vw, 71px); letter-spacing: .03em; margin-top: .1em; }
+    .when, .where, .address {
+      text-shadow: 0 0 16px rgba(0,0,0,.8);
+      letter-spacing: .06em;
+    }
+    .when { color: var(--blue); font-size: clamp(26px, 4.6vw, 44px); margin-top: clamp(8px, 2vh, 20px); }
+    .where { color: var(--white); font-size: clamp(26px, 4.6vw, 44px); }
+    .address { color: var(--blue); font-size: clamp(20px, 3.4vw, 32px); letter-spacing: .14em; }
+    .address a { color: inherit; text-decoration: none; }
+
+
+
+
+    /* tab row */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-bottom: calc(-1 * clamp(8px, 2vh, 18px)); }
+    .tabs button { font: inherit; font-size: clamp(18px, 2.8vw, 24px); letter-spacing: .08em; cursor: pointer;
+      color: var(--white); background: rgba(14,22,30,.35); border: 1px solid rgba(145,217,253,.28);
+      padding: 10px 18px 8px; border-radius: 999px; min-height: 44px; transition: background .2s, color .2s, border-color .2s;
+      text-shadow: 0 0 10px rgba(0,0,0,.8); }
+    .tabs button:hover { border-color: var(--blue); }
+    .tabs button[aria-selected="true"] { background: var(--blue); color: #08131c; border-color: var(--blue); text-shadow: none; }
+    .tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .block[hidden] { display: none; }
+    .block { animation: tabin .35s ease-out; }
+    @keyframes tabin { from { opacity: 0; transform: translateY(8px); } }
+
+    /* big sections */
+    .block { width: min(100%, 640px); display: flex; flex-direction: column; align-items: center; gap: 16px;
+      padding: clamp(22px, 3.5vh, 34px) clamp(14px, 3vw, 28px);
+      background: rgba(14,22,30,.16); border: 1px solid rgba(145,217,253,.18); border-radius: 18px;
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+    .block h2 { font-family: "Archivo Black", "Arial Black", sans-serif; font-weight: 400; text-transform: uppercase;
+      color: var(--white); font-size: clamp(24px, 4.2vw, 38px); line-height: 1.1; text-shadow: 0 0 18px rgba(0,0,0,.85); }
+    .nw { white-space: nowrap; }
+    .block .lineup { width: 100%; }
+    .block .lineup li:last-child { border-bottom: 0; }
+
+    /* tickets */
+    .tickets { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(100%, 600px); }
+    .btn { display: inline-block; background: var(--blue); color: #08131c; text-decoration: none;
+      font-size: clamp(24px, 3.6vw, 32px); letter-spacing: .08em; padding: 12px 40px 10px; border-radius: 999px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.5); transition: transform .15s, background .2s; }
+    .btn:hover { background: #fff; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .note { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.5;
+      color: rgba(255,255,255,.92); max-width: 44ch; text-shadow: 0 0 12px rgba(0,0,0,.9); }
+    .note strong { color: var(--blue); }
+    .howto-body { width: 100%; padding: 16px; border-radius: 12px; background: rgba(145,217,253,.07);
+      border: 1px solid rgba(145,217,253,.18); }
+    .howto-body ol { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.6;
+      text-align: left; display: inline-block; margin: 0 auto 14px; padding-left: 1.4em; color: rgba(255,255,255,.95); }
+    .howto-body ol b { color: var(--blue); font-weight: 600; }
+    .howto-body video { display: block; width: 100%; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
+
+    /* lineup */
+    .hint { color: rgba(255,255,255,.75); font-size: clamp(15px, 2.2vw, 18px); letter-spacing: .12em; margin-bottom: -4px;
+      text-shadow: 0 0 12px rgba(0,0,0,.9); }
+    .lineup { list-style: none; width: min(100%, 600px); display: flex; flex-direction: column;
+      border-top: 1px solid rgba(145,217,253,.28); }
+    .lineup li { padding-inline: 4px; border-bottom: 1px solid rgba(145,217,253,.28); text-shadow: 0 0 16px rgba(0,0,0,.85); }
+    .lineup summary { list-style: none; cursor: pointer; position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: clamp(12px, 2.2vh, 18px) 44px; border-radius: 6px; transition: background .2s; }
+    .lineup summary::-webkit-details-marker { display: none; }
+    .lineup summary:hover { background: rgba(145,217,253,.06); }
+    .lineup summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .lineup .more { position: absolute; right: 12px; top: 50%; translate: 0 -50%;
+      color: var(--white); font-size: 30px; line-height: 1; transition: rotate .25s; }
+    .lineup details[open] .more { rotate: 45deg; }
+    .lineup .time { color: var(--white); font-size: clamp(17px, 2.6vw, 22px); letter-spacing: .12em; }
+    .lineup .act { color: var(--blue); font-family: "Archivo Black", "Arial Black", sans-serif; text-transform: uppercase;
+      font-size: clamp(22px, 4.2vw, 38px); line-height: 1.1; }
+    .lineup .act small { display: block; font-family: "Bebas Neue", sans-serif; color: var(--white);
+      font-size: .55em; letter-spacing: .08em; margin-top: .2em; }
+    .bio { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.6;
+      letter-spacing: 0; color: rgba(255,255,255,.95); max-width: 54ch; margin: 4px auto clamp(14px, 2.4vh, 20px);
+      padding: 16px 20px; text-align: center; text-shadow: none;
+      background: rgba(145,217,253,.07); border: 1px solid rgba(145,217,253,.18); border-radius: 10px;
+      animation: bioin .35s ease-out; }
+    .bio .ig { display: inline-flex; align-items: center; gap: 8px; margin: 12px 4px 0;
+      color: var(--blue); text-decoration: none; font-size: 15px; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(145,217,253,.3); transition: background .2s, border-color .2s; }
+    .bio .ig:hover { background: rgba(145,217,253,.1); border-color: var(--blue); }
+    .bio .ig:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @keyframes bioin { from { opacity: 0; transform: translateY(-6px); } }
+    .d6 { animation-delay: 1.2s }
+
+    /* gentle entrance */
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .35s } .d3 { animation-delay: .6s }
+    .d4 { animation-delay: .8s } .d5 { animation-delay: 1s }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main>
+   <div class="panel">
+    <div class="logos rise d1">
+      <img src="assets/tiny-fest.png" alt="Tiny Fest">
+      <img class="ep" src="assets/embodiment-project.png" alt="Embodiment Project">
+      <img src="assets/dance-mission-theater.png" alt="Dance Mission Theater">
+    </div>
+
+    <section class="event">
+      <h1 class="rise d2"><span class="hl">Belly of the Whale’s</span> <span class="post"><span class="hl">Tiny Fest <span class="nw">Post-show</span></span></span></h1>
+      <p class="when rise d3"><span class="hl">January 30th · 10:00 PM</span></p>
+      <p class="where rise d4"><span class="hl">Dance Mission Theater</span></p>
+      <p class="address rise d5">
+        <a href="https://maps.google.com/?q=3316+24th+St,+San+Francisco,+CA" target="_blank" rel="noopener"><span class="hl">3316 24th St · San Francisco, CA</span></a>
+      </p>
+    </section>
+    <nav class="tabs rise d5" role="tablist" aria-label="Sections">
+      <button role="tab" id="t-howto" aria-controls="p-howto" aria-selected="true">How to buy</button>
+      <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="false" tabindex="-1">Tickets</button>
+      <button role="tab" id="t-lineup" aria-controls="p-lineup" aria-selected="false" tabindex="-1">Line up</button>
+    </nav>
+
+    <section class="block" id="p-howto" role="tabpanel" aria-labelledby="t-howto">
+      <h2 id="h-howto">How to get <span class="nw">Post-show</span> tickets</h2>
+      <div class="howto-body">
+          <ol>
+            <li>Tap <b>Check availability</b></li>
+            <li>Pick <b>Jan 30</b></li>
+            <li>Pick <b>10:00 PM</b></li>
+            <li>Tap <b>Continue</b> (tap <b>+</b> first if you want more than 1 ticket)</li>
+          </ol>
+        <video src="assets/how-to-get-tickets.mp4" muted loop playsinline preload="metadata" aria-label="Screen recording of the four steps on Eventbrite"></video>
+      </div>
+    </section>
+
+    <section class="block" id="p-tickets" role="tabpanel" aria-labelledby="t-tickets" hidden>
+      <a class="btn" href="https://www.eventbrite.com/e/1999417831557" target="_blank" rel="noopener">Get Tickets</a>
+      <p class="note"><strong>8:00 PM</strong> Belly of the Whale Jan 30 tickets include the Post-show</p>
+    </section>
+
+    <section class="block" id="p-lineup" role="tabpanel" aria-labelledby="t-lineup" hidden>
+      <p class="hint">Tap a name for the bio</p>
+    <ul class="lineup" aria-label="Lineup">
+      <li><details name="lineup">
+        <summary><span class="time"><span class="hl">11:00 PM – Midnight</span></span><span class="act"><span class="hl">Coflo</span></span><span class="more" aria-hidden="true">+</span></summary>
+        <div class="bio"><p>Cody Ferreira is a house music producer, DJ, and audio engineer from the East Bay, as well as a house dancer and capoeirista. He has performed across the US, Europe, Asia, and South Africa, and has remixed tracks by Louie Vega and Ron Trent. He plays Space Riderz every month with Cecil and Cali, and runs the weekly “Simmer Room” sessions in Oakland.</p><a class="ig" href="https://www.instagram.com/coflothesoulshifter/" target="_blank" rel="noopener" aria-label="Coflo on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@coflothesoulshifter</span></a></div>
+      </details></li>
+      <li><details name="lineup">
+        <summary><span class="time"><span class="hl">10:40 PM – 11:00 PM</span></span><span class="act"><span class="hl">Fidelius &amp; Vanya</span><small><span class="hl">Spoken Word / Experimental</span></small></span><span class="more" aria-hidden="true">+</span></summary>
+        <div class="bio"><p>Fidelius’ poems and flute playing meet Vanya’s synth and beat making style to form a unique blend of spoken word, ambient and electronica influenced by their beloved techno, house, jungle, D&amp;B, punk, post-rock and metal.</p><a class="ig" href="https://www.instagram.com/_fidelius__/" target="_blank" rel="noopener" aria-label="Fidelius on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@_fidelius__</span></a><a class="ig" href="https://www.instagram.com/vanyavvvvvvv/" target="_blank" rel="noopener" aria-label="Vanya on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@vanyavvvvvvv</span></a></div>
+      </details></li>
+      <li><details name="lineup">
+        <summary><span class="time"><span class="hl">10:00 PM – 10:40 PM</span></span><span class="act"><span class="hl">DJ Puma</span><small><span class="hl">Vinyl Set</span></small></span><span class="more" aria-hidden="true">+</span></summary>
+        <div class="bio"><p>DJ Puma is the music project of Benjamin Puma, a visual artist and cultural manager from Lima, Peru, based in the Bay Area. His vinyl and digital sets explore Latin American sounds across regions and eras, from Cumbia, Chicha, and Peruvian folk to their electronic fusions, with detours into Salsa, Rock, and Reggae.</p><a class="ig" href="https://www.instagram.com/monfucat1/" target="_blank" rel="noopener" aria-label="DJ Puma on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@monfucat1</span></a></div>
+      </details></li>
+      <li><details name="lineup">
+        <summary><span class="time"><span class="hl">Visuals by</span></span><span class="act"><span class="hl">20BLOCK</span></span><span class="more" aria-hidden="true">+</span></summary>
+        <div class="bio"><p>Andrew Nielsen is an interdisciplinary artist, DJ, educator, designer, and community organizer who connects people through art, music, and movement. With a lifelong visual arts practice and more than 28 years behind the decks, he combines music, movement, and reactive projection to turn dance floors into participatory works of art.</p><a class="ig" href="https://www.instagram.com/20block.radius/" target="_blank" rel="noopener" aria-label="20BLOCK on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span>@20block.radius</span></a></div>
+      </details></li>
+    </ul>
+    </section>
+   </div>
+  </main>
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const v = document.querySelector('.howto-body video');
+  const names = { howto: 't-howto', tickets: 't-tickets', lineup: 't-lineup' };
+  function show(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (tab.id === 't-howto') v.play().catch(() => {}); else v.pause();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(t); history.replaceState(null, '', '#' + t.id.slice(2)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; show(n, true); history.replaceState(null, '', '#' + n.id.slice(2)); }
+    });
+  });
+  const fromHash = () => { const id = names[location.hash.slice(1)]; show(document.getElementById(id || 't-howto')); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+}
+</script>
+</body>
+</html>
